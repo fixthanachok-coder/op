@@ -1,0 +1,140 @@
+@font-face{font-family:"Noto Serif Thai";font-weight:400;font-display:swap;src:url("../assets/fonts/noto-serif-thai-thai-400-normal.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Serif Thai";font-weight:400;font-display:swap;src:url("../assets/fonts/noto-serif-thai-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:"Noto Serif Thai";font-weight:600;font-display:swap;src:url("../assets/fonts/noto-serif-thai-thai-600-normal.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Serif Thai";font-weight:600;font-display:swap;src:url("../assets/fonts/noto-serif-thai-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:"Pridi";font-weight:400;font-display:swap;src:url("../assets/fonts/pridi-thai-400-normal.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Pridi";font-weight:400;font-display:swap;src:url("../assets/fonts/pridi-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:"Pridi";font-weight:500;font-display:swap;src:url("../assets/fonts/pridi-thai-500-normal.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"Pridi";font-weight:500;font-display:swap;src:url("../assets/fonts/pridi-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url("../assets/fonts/ibm-plex-sans-thai-thai-400-normal.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url("../assets/fonts/ibm-plex-sans-thai-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:500;font-display:swap;src:url("../assets/fonts/ibm-plex-sans-thai-thai-500-normal.woff2") format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:500;font-display:swap;src:url("../assets/fonts/ibm-plex-sans-thai-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122}
+* { box-sizing:border-box; margin:0; padding:0; }
+[hidden] { display:none !important; }
+body { overflow:hidden; background:#06120f; color:#fff7e6; font-family:"IBM Plex Sans Thai",sans-serif; line-height:1.6; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+button:focus-visible { outline:3px solid #ffd45e; outline-offset:3px; }
+svg { display:block; }
+.room { position:fixed; inset:0; overflow:hidden; user-select:none; -webkit-user-select:none;
+  background:radial-gradient(ellipse at 50% 42%,#9fe0c033,transparent 62%), radial-gradient(ellipse at 50% 120%,#ffdf9a40,transparent 55%),
+   repeating-linear-gradient(90deg,#0000 0 17px,#00000016 24px,#0000 31px,#ffffff0c 34px), linear-gradient(#23705a,#2f8068 55%,#1d5a45); }
+.room > * { position:absolute; }
+
+/* หน้าต่าง */
+.window { left:11%; width:78%; top:2.5%; height:15%; border:clamp(5px,1vmin,9px) solid #fdfaf1; border-radius:12px; overflow:hidden; background:linear-gradient(#0b1650,#24408f 70%,#4a6fc0); box-shadow:0 6px 0 #e9e1cc,0 12px 22px #0005; }
+.window canvas { position:absolute; inset:0; width:100%; height:100%; }
+.mullion { position:absolute; left:calc(50% - 4px); top:0; bottom:0; width:8px; background:#fdfaf1; }
+.moon { position:absolute; right:6%; top:14%; height:34%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 35% 35%,#fff,#fdf3c8 70%); box-shadow:0 0 14px 4px #fff7c7aa,0 0 44px 16px #fff1b044; }
+.wreath { left:50%; top:2.5%; width:min(11vw,7.5vh,70px); translate:-50% -35%; }
+@media (max-aspect-ratio:1/1) { .window { left:4%; width:92%; } .wreath { width:44px; translate:-50% -20%; } }
+.sign { left:50%; top:10.5%; translate:-50% -50%; white-space:nowrap; text-align:center; padding:1.2vmin 3.4vmin .6vmin; border-radius:10px; line-height:1.35; font-family:Pridi,serif;
+  background:repeating-linear-gradient(#0000 0 9px,#00000022 9px 10px), linear-gradient(#b56a38,#8d4a26); box-shadow:0 8px 16px #0007, inset 0 0 0 2px #d99a62; opacity:0; transform:translateY(-40px) scale(.6); }
+.sign::before { content:""; position:absolute; left:-4px; right:-4px; top:-7px; height:15px; border-radius:10px 10px 0 0; background:radial-gradient(circle at 8px 6px,#fff 7px,#0000 8px) 0 0/17px 15px, linear-gradient(#fff 7px,#0000 7px); }
+.sign small { display:block; font-size:clamp(.62rem,2.1vmin,1rem); color:#ffe9b8; }
+.sign b { display:block; font-weight:500; font-size:clamp(1.15rem,4.2vmin,2rem); color:#fff; text-shadow:0 2px 0 #5a2c14; }
+.signed .sign { opacity:1; transform:none; transition:opacity .7s,transform 1s cubic-bezier(.3,1.7,.5,1); }
+
+/* สายไฟและหลอดไฟ */
+#wires, #cord { inset:0; width:100%; height:100%; fill:none; pointer-events:none; }
+#wires { stroke:#0b2a20; stroke-width:2; }
+.bulb { position:absolute; width:clamp(8px,1.7vmin,14px); aspect-ratio:3/4; translate:-50% 1px; border-radius:50% 50% 50% 50%/40% 40% 60% 60%; background:#54655f; transition:background .25s, box-shadow .5s; }
+.bulb::before { content:""; position:absolute; left:25%; width:50%; top:-3px; height:4px; background:#0b2a20; }
+.bulb.on { animation:breathe 2.4s ease-in-out infinite; }
+.c0.on { background:#ff6b74; box-shadow:0 0 6px 2px #ff6b74, 0 0 18px 8px #ff3d5566, 0 6px 38px 18px #ff3d5522; }
+.c1.on { background:#ffe488; box-shadow:0 0 6px 2px #ffe488, 0 0 18px 8px #ffc83d66, 0 6px 38px 18px #ffc83d26; }
+.c2.on { background:#7dffb4; box-shadow:0 0 6px 2px #7dffb4, 0 0 18px 8px #2fe58a66, 0 6px 38px 18px #2fe58a22; }
+@keyframes breathe { 50% { filter:brightness(.72) saturate(.9); opacity:.8; } }
+
+/* โพลารอยด์ */
+.hang-point { position:absolute; width:var(--pw); margin-left:calc(var(--pw) / -2); transform-origin:top center; }
+.peg { position:absolute; z-index:2; left:calc(50% - 4px); top:-8px; width:8px; height:22px; border-radius:2px; background:linear-gradient(90deg,#e0b476,#a9743d); }
+.polaroid { display:block; width:100%; margin-top:6px; padding:6% 6% 18%; background:#fffdf7; box-shadow:0 8px 16px #0006; transform-origin:top center; }
+.picture { position:relative; aspect-ratio:1; overflow:hidden; background:#10201c; }
+.picture > * { width:100%; height:100%; object-fit:cover; display:block; opacity:0; filter:brightness(2.2) blur(8px); transition:opacity 1.3s, filter 1.6s; }
+.developed .picture > * { opacity:1; filter:none; }
+
+/* ชั้นวาง ต้นไม้ ถุงเท้า */
+.shelf { left:2%; right:2%; top:70%; height:clamp(8px,1.6vh,14px); border-radius:4px; background:linear-gradient(#fff8e8,#dcc79f); box-shadow:0 10px 18px #0006; }
+.gifts { left:4%; bottom:30%; width:min(24vw,19vh,190px); }
+.mini-tree { right:3%; bottom:30%; height:min(17vh,36vw); }
+.gifts svg { width:100%; } .mini-tree svg { height:100%; }
+.star-glow { opacity:0; transition:opacity 1s; } .lit .star-glow { opacity:1; animation:breathe 1.8s infinite; }
+.stocking { left:50%; top:calc(70% + 6px); height:min(15vh,30vw); aspect-ratio:3/4; translate:-50% 0; transform-origin:top center; }
+.stocking svg { height:100%; width:100%; }
+.stocking span { position:absolute; left:50%; top:21%; translate:-50% -50%; rotate:-5deg; white-space:nowrap; padding:0 6px; border-radius:4px; background:#fff; color:#b32d3f; font:500 clamp(.6rem,1.7vh,.9rem) Pridi,serif; box-shadow:0 1px 3px #0005; }
+.stocking.glow { animation:beckon 1.6s ease-in-out infinite; }
+@keyframes beckon { 0%,100% { rotate:-4deg; filter:drop-shadow(0 0 6px #ffe08a); } 50% { rotate:4deg; filter:drop-shadow(0 0 22px #ffe08a) brightness(1.15); } }
+
+/* แสงกลางคืน: ลำแสงจันทร์ แล้วค่อย ๆ จาง */
+.night { inset:0; pointer-events:none; transition:opacity 2s cubic-bezier(.45,0,.35,1) .2s;
+  background:radial-gradient(ellipse 34% 62% at 50% 30%,#3d6cb016,#0a1a3a99 55%,#020714e8); }
+.lit .night { opacity:0; }
+
+.hint { left:50%; top:66.5%; translate:-50% -50%; width:max-content; max-width:92%; white-space:pre-line; text-align:center; font-weight:500; font-size:clamp(.78rem,1.9vh,1rem); line-height:1.45; padding:5px 18px; border-radius:14px; background:#06201acc; border:1px solid #ffffff44; opacity:0; pointer-events:none; }
+.hint.show { opacity:1; animation:rise .6s ease-out; }
+@keyframes rise { from { opacity:0; transform:translateY(12px); } }
+.btn { min-height:44px; padding:6px 30px; border-radius:40px; border:2px solid #ffd98a; font-weight:500; color:#fff; background:linear-gradient(#e8465a,#b01f36); box-shadow:0 6px 18px #0007,0 0 14px #ff5a6e66; }
+.btn.green { background:linear-gradient(#35a879,#14694a); box-shadow:0 6px 18px #0007,0 0 14px #5affb466; }
+#reread { left:50%; top:88%; translate:-50% -50%; white-space:nowrap; animation:rise .7s ease-out; min-height:38px; }
+
+#cord path#wire { stroke:#f7f1df; stroke-width:4; stroke-linecap:round; filter:drop-shadow(0 0 4px #fff8); }
+#guide { stroke:#fffb; stroke-width:3; stroke-linecap:round; stroke-dasharray:0 11; animation:march .9s linear infinite; }
+@keyframes march { to { stroke-dashoffset:-22; } }
+.plugged #guide { display:none; }
+.socket { width:52px; height:52px; translate:-50% -50%; border-radius:50%; background:#fffaf0; border:5px solid #2f9a63; box-shadow:0 0 18px #fff8; }
+.socket i { position:absolute; top:13px; left:12px; width:5px; height:15px; border-radius:3px; background:#4a3a2a; } .socket i + i { left:25px; }
+.plug { width:58px; height:48px; translate:-50% -50%; touch-action:none; cursor:grab; }
+.plug::before { content:""; position:absolute; left:4px; top:8px; width:38px; height:32px; border-radius:14px 7px 7px 14px; background:linear-gradient(#fff,#dcd5c2); box-shadow:0 0 18px #fffa; }
+.plug::after { content:""; position:absolute; left:42px; top:15px; width:13px; height:5px; background:#e3b95f; box-shadow:0 13px 0 #e3b95f; }
+.plugged .plug { z-index:0; }
+
+#room-snow, #confetti { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
+#room-snow { z-index:2; } #confetti { z-index:6; }
+
+/* ดูรูป */
+.viewer, .letter { position:fixed; inset:0; z-index:4; display:flex; flex-direction:column; align-items:center; justify-content:center; outline:0; }
+.viewer::before, .letter::before { content:""; position:absolute; inset:0; background:#020a10c4; opacity:0; transition:opacity .6s; }
+.viewer.show::before, .letter.show::before { opacity:1; }
+.big { position:relative; width:min(82vw,62vh,520px); margin:0; padding:3.5% 3.5% 11%; }
+
+/* ม้วนจดหมาย */
+.scroll { position:relative; width:min(88vw,540px); transform-origin:center; }
+.roller { display:block; position:relative; z-index:1; height:24px; margin:0 -10px; border-radius:12px; background:linear-gradient(#fffdf6,#efe0bb 55%,#bfa26c); box-shadow:0 8px 14px #0006; }
+.sheet { overflow:hidden; height:0; margin:-6px 0; background:linear-gradient(90deg,#e9dcbc,#fffaf0 9%,#fffaf0 91%,#e9dcbc); }
+.paper { max-height:66vh; overflow-y:auto; padding:30px clamp(20px,6vw,42px); color:#43302a; font-family:"Noto Serif Thai",serif; outline:0; user-select:text; -webkit-user-select:text; }
+.paper h2 { font:500 1.5rem Pridi,serif; color:#b32d3f; margin-bottom:12px; }
+.paper p { font-size:1.05rem; line-height:1.95; margin-bottom:.8em; white-space:pre-line; overflow-wrap:break-word; }
+.paper .right { text-align:right; margin-bottom:0; }
+.paper .name { font:500 1.45rem/2 Pridi,serif; color:#b32d3f; }
+.line { opacity:0; transform:translateY(10px); filter:blur(3px); transition:.9s; }
+.line.shown { opacity:1; transform:none; filter:none; }
+.bow { position:absolute; z-index:2; left:50%; top:50%; width:34px; height:58px; translate:-50% -50%; background:#d52f42; border-radius:3px; transition:opacity .35s, scale .35s; }
+.bow::before { content:""; position:absolute; left:-30px; top:6px; width:94px; height:44px; background:linear-gradient(#ff5368,#c0233a); clip-path:polygon(0 0,50% 38%,100% 0,94% 50%,100% 100%,50% 62%,0 100%,6% 50%); }
+.bow::after { content:""; position:absolute; left:6px; top:17px; width:22px; height:22px; border-radius:50%; background:#e8465a; box-shadow:0 2px 4px #0005; }
+.untied .bow { opacity:0; scale:1.8; }
+.letter .btn { position:relative; margin-top:26px; opacity:0; pointer-events:none; transform:translateY(14px); transition:.5s; }
+.scroll.open + .btn { opacity:1; pointer-events:auto; transform:none; }
+
+/* หน้าต่างข้อความและต้นไม้ */
+dialog { margin:auto; border:0; text-align:center; max-height:94vh; }
+dialog::backdrop { background:#040b14d9; }
+dialog[open] { animation:rise .4s ease-out; }
+.popup { width:min(88vw,420px); padding:28px 22px 22px; border-radius:14px; background:#fffaf0; color:#43302a; }
+.popup h3 { font:500 1.15rem Pridi,serif; color:#b32d3f; }
+.popup p { font-family:"Noto Serif Thai",serif; font-size:1.12rem; line-height:2; margin:6px 0 18px; }
+.tree-box { width:min(94vw,480px); padding:18px 10px; border-radius:14px; color:#fff7e6; background:linear-gradient(#0d1630,#123528); }
+.tree-box h2 { font:500 1.4rem Pridi,serif; }
+#tree svg { display:block; width:100%; max-width:min(440px,50vh); min-width:290px; margin:8px auto; }
+.hang, .topstar { cursor:pointer; }
+.wiggle .ball { animation:wiggle .7s; filter:drop-shadow(0 0 9px #ffe2a0); }
+@keyframes wiggle { 30% { transform:rotate(16deg); } 65% { transform:rotate(-11deg); } }
+
+@media (max-height:480px) { .hint { font-size:.7rem; line-height:1.3; padding:2px 12px; } #reread { min-height:30px; padding:0 18px; font-size:.75rem; top:87%; } .paper { max-height:56vh; padding-block:14px; } .letter .btn { margin-top:10px; min-height:34px; } }
+
+/* ม้วนกระดาษตอนยังผูกโบว์: สั้นและอวบ */
+.roller { transition:margin .45s, height .45s; }
+.scroll:not(.untied) .roller { height:34px; margin:0 24%; border-radius:17px; }
+.scroll:not(.untied) .roller + .sheet + .roller { margin-top:-22px; }
+.scroll:not(.untied) .sheet { margin:0; }
+@media (max-aspect-ratio:1/1) { .hint { max-width:64%; top:65.5%; } }
